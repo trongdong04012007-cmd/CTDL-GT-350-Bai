@@ -1,0 +1,23 @@
+name: Import Exercises
+on:
+  push:
+    paths:
+      - '.github/workflows/import.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract all 350 exercises and push
+        run: |
+          if [ -f CTDL-GT-350-Bai.zip ]; then
+            unzip -qo CTDL-GT-350-Bai.zip
+            rm -f CTDL-GT-350-Bai.zip
+            git config user.name "trongdong04012007-cmd"
+            git config user.email "trongdong04012007-cmd@users.noreply.github.com"
+            git add -A
+            git commit -m "Hoan thanh 350 bai tap CTDL & GT (Tuan 1 - Tuan 13)"
+            git push origin main
+          fi
